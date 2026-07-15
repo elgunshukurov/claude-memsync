@@ -1,0 +1,28 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}/scripts/sync.sh\" pull",
+            "timeout": 30,
+            "statusMessage": "memsync: pulling memory"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}/scripts/sync.sh\" push",
+            "timeout": 60,
+            "statusMessage": "memsync: pushing memory"
+          }
+        ]
+      }
+    ]
+  }
+}

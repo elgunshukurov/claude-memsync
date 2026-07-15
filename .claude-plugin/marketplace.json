@@ -1,0 +1,11 @@
+{
+  "name": "memsync",
+  "owner": { "name": "Elgun Shukurov" },
+  "plugins": [
+    {
+      "name": "memsync",
+      "source": "./plugins/memsync",
+      "description": "Sync Claude Code auto-memory across your machines via your own private git repo. Memory-only, no cloud service, with a *.local.md convention to keep selected memories machine-local."
+    }
+  ]
+}
