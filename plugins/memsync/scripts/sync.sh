@@ -3,10 +3,14 @@
 # never block a Claude Code session. Config is written by /memsync:setup.
 set -u
 
-CONF_DIR="${CLAUDE_PLUGIN_DATA:-$HOME/.claude/memsync}"
-CONF="$CONF_DIR/config"
+# Config lookup: the plugin data dir varies by install method, so the stable
+# ~/.claude/memsync/config written by setup is the primary location.
+CONF=""
+for c in "$HOME/.claude/memsync/config" "${CLAUDE_PLUGIN_DATA:-}/config"; do
+  if [ -n "$c" ] && [ -f "$c" ]; then CONF="$c"; break; fi
+done
+[ -n "$CONF" ] || exit 0
 
-[ -f "$CONF" ] || exit 0
 # shellcheck disable=SC1090
 . "$CONF"
 [ -n "${REPO_DIR:-}" ] || exit 0

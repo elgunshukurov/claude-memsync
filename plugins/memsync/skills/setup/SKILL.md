@@ -42,8 +42,8 @@ their own private git repo. Ask before every irreversible step.
      `MEMORY.local.md` instead of `MEMORY.md`.
 
 6. **Write the hook config** so the sync hooks activate:
-   - Config dir: `$CLAUDE_PLUGIN_DATA` if set, else `~/.claude/memsync/`
-   - File `config` containing one line: `REPO_DIR=<absolute-repo-path>`
+   - Create `~/.claude/memsync/config` containing one line:
+     `REPO_DIR=<absolute-repo-path>`
 
 7. **Commit and push** the initial state, then verify:
    - `git -C <repo> log --oneline` shows the snapshot
