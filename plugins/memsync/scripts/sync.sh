@@ -22,6 +22,9 @@ cd "$REPO_DIR" || exit 0
 case "${1:-}" in
   pull)
     git pull --rebase --quiet >/dev/null 2>&1 || true
+    # self-heal: a SessionEnd push can be cut short (e.g. terminal closed);
+    # send any commit left behind by the previous session
+    git push -q >/dev/null 2>&1 || true
     ;;
   push)
     git add -A >/dev/null 2>&1 || true

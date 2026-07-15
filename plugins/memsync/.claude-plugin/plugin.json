@@ -1,6 +1,6 @@
 {
   "name": "memsync",
   "description": "Sync Claude Code auto-memory across machines via your own private git repo. Memory-only, deterministic git sync, *.local.md convention for machine-local memories.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": { "name": "Elgun Shukurov" }
 }
