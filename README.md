@@ -34,21 +34,40 @@ commit before pulling in remote changes.
 
 ## Install
 
+You can install from inside Claude Code or from your terminal — same result.
+Repeat on every machine you want to sync.
+
+**Option A — inside Claude Code.** Open any Claude Code session (terminal,
+desktop app, or IDE extension) and type these as messages in the chat input —
+they are slash commands, handled by Claude Code itself, not sent to the model:
+
 ```
 /plugin marketplace add elgunshukurov/claude-memsync
 /plugin install memsync@memsync
 ```
 
-Then run the one-time setup in a Claude Code session:
+**Option B — regular terminal** (no session needed), in your shell:
+
+```sh
+claude plugin marketplace add elgunshukurov/claude-memsync
+claude plugin install memsync@memsync
+```
+
+The first command registers this GitHub repo as a plugin marketplace; the
+second installs memsync from it.
+
+Then run the one-time setup — this one is a skill, so type it in a Claude Code
+session's chat input:
 
 ```
 /memsync:setup
 ```
 
-The skill creates (or connects) your private repo, moves the memory files in,
-symlinks them back, seeds the `*.local.md` gitignore, and writes the config the
-hooks read. On your second machine, install the plugin and run `/memsync:setup`
-again — it clones the existing repo and links it in.
+Claude walks you through it interactively: creates (or connects) your private
+memory repo, moves the memory files in, symlinks them back, seeds the
+`*.local.md` gitignore, and writes the config the hooks read. On your second
+machine, install the plugin and run `/memsync:setup` again — it clones the
+existing repo and links it in.
 
 Until setup writes a config file, the hooks are inert no-ops.
 
