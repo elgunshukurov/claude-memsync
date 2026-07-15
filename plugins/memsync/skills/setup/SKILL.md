@@ -22,9 +22,9 @@ their own private git repo. Ask before every irreversible step.
      (confirm the name with the user first) and clone it. Never create a public
      repo for memory content.
 
-3. **Choose a workspace subdirectory** inside the repo (e.g. `KB/` for a
-   workspace at `~/KB`). One repo can hold several workspaces, one directory
-   each.
+3. **Choose a workspace subdirectory** inside the repo (e.g. `myapp/` for a
+   workspace at `~/projects/myapp`). One repo can hold several workspaces, one
+   directory each.
 
 4. **Move the memory files into the repo, then symlink back:**
    - `mv <memory-dir> <memory-dir>.local-backup` (keep the backup until the

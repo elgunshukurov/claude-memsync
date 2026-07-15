@@ -28,10 +28,14 @@ your-private-repo/<workspace>/   ◄── symlink/junction ──   ~/.claude/p
         ▼ SessionEnd:   git add -A && commit && push        (both soft-fail; offline never blocks)
 ```
 
+Sync is self-healing: if a session ends abruptly (terminal closed, network cut)
+and the push doesn't finish, the next session's pull hook sends the leftover
+commit before pulling in remote changes.
+
 ## Install
 
 ```
-/plugin marketplace add <this-repo>
+/plugin marketplace add elgunshukurov/claude-memsync
 /plugin install memsync@memsync
 ```
 
